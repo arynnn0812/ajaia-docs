@@ -5,7 +5,8 @@ Running log kept during the assessment. Only things that actually happened go he
 ## Timeline
 - 15:00 Read the brief, cut scope (see ARCHITECTURE.md for the cuts).
 - 15:10 Project generated with Claude (AI assistant) in a Linux VM: Express 5 + pg API, access checks, Vitest/Supertest tests, React 19 + TipTap 3 UI.
-- 15:3x Backend tests: 13/13 passing against a local Postgres (embedded-postgres, outside the repo).
+- 15:20 Backend tests: 13/13 passing against a local Postgres (embedded-postgres, outside the repo).
+- 15:31 Same 13/13 tests passing on my Mac against the Neon database (18.5s, latency India -> US East).
 
 ## AI usage log
 | # | Task | What I asked the AI | What it produced | What I/it changed or rejected | How verified |
