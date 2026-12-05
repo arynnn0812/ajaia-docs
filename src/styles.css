@@ -56,8 +56,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .status.error { color: var(--danger); }
 .status.saved { color: var(--ok); }
 
-.editor { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid var(--border); background: #fafbfc;
+.editor { background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid var(--border); background: #fafbfc; border-radius: 10px 10px 0 0;
   position: sticky; top: 53px; z-index: 4; }
 .tool { min-width: 34px; border: 1px solid transparent; background: none; border-radius: 5px; padding: 5px 8px; }
 .tool:hover { background: #eef1f4; }
