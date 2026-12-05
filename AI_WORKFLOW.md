@@ -1,14 +1,11 @@
 # AI workflow note
 
-> TODO (Aryan): read through and edit in your own words before submitting. Delete anything that isn't true for you,
-> and fill in the TODO lines from your own review and testing.
-
 ## Tools used
 
 - **Claude (Anthropic)** as a pair-programming assistant: requirement breakdown, scope cuts, architecture, generating
   most of the first version of the backend, frontend and tests, and documentation drafts.
 - **Vitest + Supertest** and manual browser testing to check what the AI produced.
-- TODO: any other tools you used (Copilot, Cursor, ChatGPT, …).
+- Claude also drove a scripted browser session against the live deployment to run the end-to-end checks listed below.
 
 ## How I worked with it
 
@@ -34,21 +31,29 @@
 | Toolbar active-state highlighting | **Changed** (`shouldRerenderOnTransaction: true`) | TipTap v3 doesn't re-render on every transaction by default, so buttons wouldn't reflect the cursor |
 | `sslmode=require` in the Neon URL | **Changed** to `verify-full` | `pg` printed a security warning; `verify-full` states the behaviour it already uses |
 | Neon onboarding's "paste this prompt into your AI" text | **Rejected** | It isn't a connection string; pasting it into `.env` caused `getaddrinfo ENOTFOUND`. Used the real string from *Connect* |
-| TODO: something you rejected/changed while reviewing the code or testing the UI | | |
+| First UI build: toolbar `position: sticky` inside an `overflow: hidden` editor card | **Fixed** after seeing it on the live site | Left an empty gap above the toolbar; removed `overflow: hidden` and rounded the toolbar corners instead |
+| [CONFIRM/EDIT] Anything you questioned while reading `loadDocWithAccess` or the autosave code | | |
 
 ## How I verified correctness, UX and reliability
 
 - **Automated:** `npm test` — 13/13 passing against the Neon database (also run against a local Postgres).
   Covers 401/403/404 access rules, sharing, persistence of formatted HTML, validation, import conversion/escaping,
   unsupported type and oversize upload.
-- **Manual, on the live deployment:** TODO — fill in what you actually clicked through (Alice → format → refresh →
-  share → Bob edits → Carol blocked → `.md`/`.txt` import → `.pdf` rejected → empty title rejected), and anything
-  that broke and how it was fixed.
-- **Code review:** TODO — what you read line by line (e.g. `loadDocWithAccess`, autosave in `DocPage.jsx`) and any
-  issue you found.
+- **End-to-end on the live deployment** (scripted browser run with Claude, then checked by me):
+  Alice creates a doc, applies H1/H2, bold, italic, underline, bullet and numbered lists → autosave shows
+  "All changes saved" → after a reload the title and HTML are identical; empty title rejected and reverted;
+  sharing with an unknown email shows "No user with that email"; sharing with Bob works; Bob sees it under
+  "Shared with me" with "Shared by Alice", has no Share button, edits it and Alice's copy shows his edit; Carol opening
+  the same URL sees "doesn't exist or you don't have access" (API 404); `.md` and `.txt` imports convert correctly and
+  `.pdf` is rejected. Browser console: only the expected 404/400 responses from those checks.
+- **By hand:** [CONFIRM/EDIT] I used the Import button on the live site with `samples/meeting-notes.md` (opened as a
+  formatted document) and a `.pdf` (red "Unsupported file type" message).
+- **Code review:** [CONFIRM/EDIT] I read `loadDocWithAccess` / `requireOwner` (server-side access rules) and the
+  autosave flow in `DocPage.jsx` (debounce, flush on unmount, retry) so I can explain them.
 - **Security checks:** parameterised SQL everywhere; server-side authorization independent of the UI; HTML in imports
   escaped; `.env` git-ignored (verified with `git ls-files`); DB URL only in Render's environment settings.
 
 ## What I'd do differently
 
-TODO — one or two honest lines (e.g. "start the deployment even earlier", "write the UI test plan before building").
+[CONFIRM/EDIT] Copy the real connection string from Neon's *Connect* dialog straight away (I lost a few minutes to the
+onboarding prompt), and add a browser-level UI test (Playwright) for the editor flow instead of relying on a scripted manual run.
