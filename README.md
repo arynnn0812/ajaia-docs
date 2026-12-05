@@ -4,7 +4,7 @@ A small Google Docs–inspired editor built for the Ajaia AI-Native Full Stack D
 Users can create, rename, edit (rich text), save and reopen documents, import `.txt` / `.md` files as new
 documents, and share documents with other users.
 
-- **Live app:** LIVE_URL_HERE
+- **Live app:** https://ajaia-docs-wqdi.onrender.com
 - **Video walkthrough:** see `VIDEO_URL.txt`
 - **Source:** https://github.com/arynnn0812/ajaia-docs
 
