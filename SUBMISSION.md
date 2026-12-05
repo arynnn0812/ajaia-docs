@@ -25,7 +25,7 @@ Sharing walkthrough: README → "Try the sharing flow in 1 minute".
 
 ## Status
 
-**Working end to end** (TODO: confirm each on the live URL before submitting)
+**Working end to end** (each checked on the live URL)
 - Create, rename, edit, autosave, reopen documents; formatting persists after refresh
 - Bold, italic, underline, H1/H2, bulleted and numbered lists
 - Import `.txt` / `.md` (≤ 1 MB) as a new document; other types rejected with a message
