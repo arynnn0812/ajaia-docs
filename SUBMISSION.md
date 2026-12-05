@@ -3,7 +3,7 @@
 **Candidate:** Aryan Aggarwal · aryanaggarwal.k90@gmail.com
 
 - **Live app:** https://ajaia-docs-wqdi.onrender.com (Render free tier: first load after idle can take ~50 s)
-- **Walkthrough video:** VIDEO_URL_HERE (also in `VIDEO_URL.txt`)
+- **Walkthrough video:** https://www.loom.com/share/1c1f527a41a44354af30dad9fb4c8653 (also in `VIDEO_URL.txt`)
 - **Source code:** https://github.com/arynnn0812/ajaia-docs (also as `ajaia-docs-source.zip` in this folder)
 
 ## Test accounts
