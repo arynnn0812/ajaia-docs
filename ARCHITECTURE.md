@@ -77,7 +77,8 @@ All `/api/documents` routes require the `x-user-id` header (mocked auth → 401 
 
 The editor reports changes; `DocPage` debounces saves by 1 s. Each `DocPage` instance is keyed by document id and
 flushes pending content on unmount, using the id it was created with, so switching documents can't write content
-into the wrong document. Status shows *Unsaved → Saving… → All changes saved* (or *Save failed + Retry*).
+into the wrong document. Saves are chained (one request at a time), so on a slow connection an older save can't
+finish after a newer one and overwrite it. Status shows *Unsaved → Saving… → All changes saved* (or *Save failed + Retry*).
 
 ## Deliberate scope cuts
 

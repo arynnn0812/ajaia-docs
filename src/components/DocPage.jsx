@@ -31,22 +31,29 @@ export default function DocPage({ docId, onBack }) {
       .catch((e) => setLoadError(e.status === 404 ? "This document doesn't exist or you don't have access to it." : e.message));
   }, [docId]);
 
-  const flush = useCallback(async () => {
+  // Saves run one at a time (chained), so an older save can never finish after a newer one
+  // and overwrite it on a slow connection.
+  const saveChain = useRef(Promise.resolve());
+
+  const flush = useCallback(() => {
     clearTimeout(timer.current);
-    if (pending.current === null) return;
-    const content = pending.current;
-    pending.current = null;
-    setStatus("saving");
-    try {
-      await api.updateDoc(docId, { content });
-      // Only mark saved if nothing new was typed while the request was in flight.
-      setStatus(pending.current === null ? "saved" : "unsaved");
-      setSaveError("");
-    } catch (e) {
-      if (pending.current === null) pending.current = content; // keep it for a retry
-      setStatus("error");
-      setSaveError(e.message);
-    }
+    saveChain.current = saveChain.current.then(async () => {
+      if (pending.current === null) return;
+      const content = pending.current;
+      pending.current = null;
+      setStatus("saving");
+      try {
+        await api.updateDoc(docId, { content });
+        // Only mark saved if nothing new was typed while the request was in flight.
+        setStatus(pending.current === null ? "saved" : "unsaved");
+        setSaveError("");
+      } catch (e) {
+        if (pending.current === null) pending.current = content; // keep it for a retry
+        setStatus("error");
+        setSaveError(e.message);
+      }
+    });
+    return saveChain.current;
   }, [docId]);
 
   const onChange = (html) => {

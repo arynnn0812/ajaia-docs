@@ -32,6 +32,7 @@
 | `sslmode=require` in the Neon URL | **Changed** to `verify-full` | `pg` printed a security warning; `verify-full` states the behaviour it already uses |
 | Neon onboarding's "paste this prompt into your AI" text | **Rejected** | It isn't a connection string; pasting it into `.env` caused `getaddrinfo ENOTFOUND`. Used the real string from *Connect* |
 | First UI build: toolbar `position: sticky` inside an `overflow: hidden` editor card | **Fixed** after seeing it on the live site | Left an empty gap above the toolbar; removed `overflow: hidden` and rounded the toolbar corners instead |
+| Autosave fired each debounced save independently | **Changed** after an AI code review pass | Two saves in flight on a slow connection could finish out of order and overwrite newer text; saves are now chained one at a time |
 | [CONFIRM/EDIT] Anything you questioned while reading `loadDocWithAccess` or the autosave code | | |
 
 ## How I verified correctness, UX and reliability
