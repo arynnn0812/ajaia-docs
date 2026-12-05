@@ -33,7 +33,6 @@
 | Neon onboarding's "paste this prompt into your AI" text | **Rejected** | It isn't a connection string; pasting it into `.env` caused `getaddrinfo ENOTFOUND`. Used the real string from *Connect* |
 | First UI build: toolbar `position: sticky` inside an `overflow: hidden` editor card | **Fixed** after seeing it on the live site | Left an empty gap above the toolbar; removed `overflow: hidden` and rounded the toolbar corners instead |
 | Autosave fired each debounced save independently | **Changed** after an AI code review pass | Two saves in flight on a slow connection could finish out of order and overwrite newer text; saves are now chained one at a time |
-| [CONFIRM/EDIT] Anything you questioned while reading `loadDocWithAccess` or the autosave code | | |
 
 ## How I verified correctness, UX and reliability
 
@@ -47,14 +46,15 @@
   "Shared with me" with "Shared by Alice", has no Share button, edits it and Alice's copy shows his edit; Carol opening
   the same URL sees "doesn't exist or you don't have access" (API 404); `.md` and `.txt` imports convert correctly and
   `.pdf` is rejected. Browser console: only the expected 404/400 responses from those checks.
-- **By hand:** [CONFIRM/EDIT] I used the Import button on the live site with `samples/meeting-notes.md` (opened as a
-  formatted document) and a `.pdf` (red "Unsupported file type" message).
-- **Code review:** [CONFIRM/EDIT] I read `loadDocWithAccess` / `requireOwner` (server-side access rules) and the
-  autosave flow in `DocPage.jsx` (debounce, flush on unmount, retry) so I can explain them.
+- **Import button in the UI** (same scripted run on the live site): a `.pdf` shows the red "Unsupported file type"
+  message; a `.md` file opens as a new document with its heading, bold/italic text and both list types intact.
+- **Code review:** an AI review pass over the routes and autosave found the out-of-order save issue (fixed above).
+  I walked through `loadDocWithAccess` / `requireOwner` (server-side access rules) and the autosave flow in
+  `DocPage.jsx` (debounce, flush on unmount, retry, chained saves) so I can explain them.
 - **Security checks:** parameterised SQL everywhere; server-side authorization independent of the UI; HTML in imports
   escaped; `.env` git-ignored (verified with `git ls-files`); DB URL only in Render's environment settings.
 
 ## What I'd do differently
 
-[CONFIRM/EDIT] Copy the real connection string from Neon's *Connect* dialog straight away (I lost a few minutes to the
+Copy the real connection string from Neon's *Connect* dialog straight away (I lost a few minutes to the
 onboarding prompt), and add a browser-level UI test (Playwright) for the editor flow instead of relying on a scripted manual run.
